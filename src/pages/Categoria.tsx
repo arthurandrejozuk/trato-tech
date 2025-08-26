@@ -1,16 +1,20 @@
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import Banner from "../components/Banner";
 import type { RootState } from "../store";
 import { useNavigate, useParams } from "react-router-dom";
 import Cards from "../components/Cards";
 import Card from "../components/Card";
 import type { Item } from "../Interfaces";
+import { useEffect } from "react";
+import { carregarUmaCategoria } from "../store/reducers/categorias";
 
 
 export default function Categoria() {
 
     const { id } = useParams();
     const navigate = useNavigate();
+
+    const dispatch = useDispatch();
     // useSelector é a maneira de pegar os items de store
     // nesse caso filtramos a categoria no qual o id de useParams se iguala 
     // além de filtrar os itens do mesmo tipo da categoria
@@ -22,6 +26,10 @@ export default function Categoria() {
             }
         }
     );
+
+    useEffect(() => {
+        dispatch(carregarUmaCategoria(id))
+    },[dispatch, id])
 
     return (
         <div>

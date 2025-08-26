@@ -1,4 +1,4 @@
-import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
+import { createAction, createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { v4 as uuid } from 'uuid';
 import type { Item } from '../../Interfaces';
 import itensService from '../../services/itens';
@@ -8,13 +8,18 @@ const { toast } = createStandaloneToast()
 
 const initialState: Item[] = [];
 
-// Slice é a maneira como inicia um reducer
+
+
+
+export const carregarItens = createAction('itens/carregar')
+
 
 export const buscarItens = createAsyncThunk(
   'itens/buscar',
   itensService.buscar
 )
 
+// Slice é a maneira como inicia um reducer
 const itensSlice = createSlice({
     // Nome é como iremos chamar o reducer, nesse caso itens
     name: "itens",
@@ -63,13 +68,13 @@ const itensSlice = createSlice({
     )
     .addCase(buscarItens.pending,
       (state, {payload}) => {
-          toast({
-                    title: "Carregando",
-                    description: "Itens carregando",
-                    isClosable: true,
-                    status: 'loading',
-                    duration: 2000
-                })
+          // toast({
+          //           title: "Carregando",
+          //           description: "Itens carregando",
+          //           isClosable: true,
+          //           status: 'loading',
+          //           duration: 2000
+          //       })
                 return payload
       }
     ) 

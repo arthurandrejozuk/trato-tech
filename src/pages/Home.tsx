@@ -5,6 +5,9 @@ import Categorias from "../components/Categorias";
 import Card from "../components/Card";
 import type { RootState } from "../store";
 import { useNavigate } from "react-router-dom";
+import { useEffect } from "react";
+import { useDispatch } from "react-redux";
+import { carregarItens } from "../store/reducers/itens";
 
 
 
@@ -12,6 +15,7 @@ import { useNavigate } from "react-router-dom";
 export default function Home() {
 
 
+    const dispatch = useDispatch();
     const { itens } = useSelector((state: RootState) => {
 
         // Pegamos o valor digitado na busca e transformamos e um RegExp para filtrar os objetos
@@ -22,6 +26,10 @@ export default function Home() {
         })
     })
 const navigate = useNavigate();
+
+useEffect(() => {
+    dispatch(carregarItens())
+},[dispatch])
     return (
         <>
             <Banner>

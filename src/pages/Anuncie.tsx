@@ -6,6 +6,8 @@ import { useForm, type FieldValues } from 'react-hook-form';
 import { cadastrarItem } from "../store/reducers/itens";
 import { useParams } from "react-router-dom";
 import Input from "../components/Input";
+import { useEffect } from "react";
+import { carregarCategorias, carregarUmaCategoria } from "../store/reducers/categorias";
 
 const Section = styled.section`
     display: flex;
@@ -40,7 +42,7 @@ const Section = styled.section`
 `
 
 export default function Anuncie() {
-    const params = useParams();
+    const {id = ''} = useParams();
     // dispatch é utilizado para chamar uma função do reducer
     const dispatch = useDispatch();
     // useSelector é utilizado para chamar o estado do reducer, nesse caso, categorias
@@ -51,7 +53,7 @@ export default function Anuncie() {
     // handleSubmit irá receber o cadastrar e caso as validações sejam bem sucedidas, irá acionar o cadastrar
     const { register, handleSubmit } = useForm({
         defaultValues: {
-            categoria: params.id, 
+            categoria: id,
             titulo: '',
             descricao: '',
             foto:'',
@@ -63,6 +65,14 @@ export default function Anuncie() {
     function cadastrar(data: FieldValues){
         dispatch(cadastrarItem(data))
     }
+
+    useEffect(() => {
+        dispatch(
+        id 
+            ? carregarUmaCategoria(id) 
+            : carregarCategorias()
+        )
+    },[dispatch, id])
 
     return (
         <Section>
@@ -77,7 +87,7 @@ export default function Anuncie() {
                 <Input {...register('descricao', { required: true })} type="text" placeholder="Descrição do produto" />
                 <Input {...register('foto', { required: true })} type="text" placeholder="URL da imagem do produto" />
                 {/* !!params.id = !! transforma isso em um booleano, portanto se existir param.id, será desabilitado */}
-                <select disabled={!!params.id} {...register('categoria', { required: true })} >
+                <select disabled={!!id} {...register('categoria', { required: true })} >
                     <option disabled value=''>Escolha uma categoria</option>
                     {categorias.map(categoria => (
                         <option key={categoria.id} value={categoria.id}>

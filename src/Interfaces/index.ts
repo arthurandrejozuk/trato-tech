@@ -1,3 +1,4 @@
+import type { ActionCreatorWithPayload, ForkedTask, ForkedTaskExecutor, ThunkDispatch, UnknownAction } from "@reduxjs/toolkit";
 
 
 export interface Item {
@@ -12,7 +13,15 @@ export interface Item {
     quantidade?: number;
 }
 
-
+export interface ICriarTarefa {
+    dispatch: ThunkDispatch<unknown, unknown, UnknownAction>
+    fork: <T>(executor: ForkedTaskExecutor<T>, options?: any | undefined) => ForkedTask<T>
+    action: ActionCreatorWithPayload<any, any>;
+    busca: (id?: string) => Promise<any>;
+    textoCarregando: string,
+    textoSucesso: string,
+    textoErro: string
+}
 
 export interface IBanner {
     title?: string,

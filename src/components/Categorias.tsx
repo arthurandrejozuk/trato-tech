@@ -4,7 +4,7 @@ import { Link } from "react-router-dom"
 import styled from "styled-components"
 import type { RootState } from "../store";
 import { useEffect } from "react";
-import { buscarCategorias } from "../store/reducers/categorias";
+import { carregarCategorias } from "../store/reducers/categorias";
 import { buscarItens } from "../store/reducers/itens";
 
 const Section = styled.div`
@@ -67,17 +67,10 @@ export default function Categorias() {
     const categorias = useSelector((state: RootState) => state.categorias);
 
     const dispatch = useDispatch();
-
-    
-   
-    
-
-    useEffect(() => {
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        dispatch<any>(buscarCategorias());
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    // Usamos a action de listener
+    useEffect(() => {      
+        dispatch<any>(carregarCategorias());
         dispatch<any>(buscarItens())
-
     },[dispatch])
 
     return (
