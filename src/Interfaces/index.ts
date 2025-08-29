@@ -10,7 +10,7 @@ export interface Item {
     id: string;
     categoria: string;
     carrinho?: boolean;
-    quantidade?: number;
+    quantidadeItem?: number;
 }
 
 export interface ICriarTarefa {
@@ -32,11 +32,11 @@ export interface IBanner {
     anunciar?: boolean
 }
 
-export interface RootState {
-    carrinho: Item[];
-}
+// export interface RootState {
+//     carrinho: Item[];
+// }
 
-export interface ItemCarrinho {
+export interface ItemCarrinho  {
     id: string
     quantidade: number
 }
@@ -44,4 +44,20 @@ export interface ICategoria {
         id: string,
         img: string,
         title: string
+}
+
+export interface IUsuario {
+    id:number,
+    nome:string,
+    cartoes: ICartao[]
+}
+
+export interface ICartao {
+    nome: string,
+    bandeiraId: number,
+    saldo: number,
+    taxa: number,
+    usuarioId:number,
+    bandeiraNome: string,
+    id: number
 }

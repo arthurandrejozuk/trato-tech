@@ -11,9 +11,10 @@ import { MdShoppingCart } from "react-icons/md";
 import { FaMinus } from "react-icons/fa6";
 import { FaPlus } from "react-icons/fa6";
 import { FaCheck } from "react-icons/fa6";
-import type { Item, RootState } from "../Interfaces";
+import type { Item, ItemCarrinho } from "../Interfaces";
 import { useState } from "react";
 import Input from "./Input";
+import type { RootState } from "../store";
 
 const CardStyle = styled.div`
     display: flex;
@@ -108,11 +109,11 @@ const CardStyle = styled.div`
 
 
 
-export default function Card({ titulo, descricao, preco, foto, favorito, id, carrinho, quantidade }: Item) {
+export default function Card({ titulo, descricao, preco, foto, favorito, id, carrinho, quantidadeItem }: Item) {
     const dispatch = useDispatch();
     const [modoEdicao, setModoEdicao] = useState(false)
     const [novoTitulo, setNovoTitulo] = useState(titulo);
-    const estaNoCarrinho = useSelector((state: RootState) => state.carrinho.some((itemNoCarrinho: Item) => itemNoCarrinho.id == id ));
+    const estaNoCarrinho = useSelector((state: RootState) => state.carrinho.itemCarrinho?.some((itemNoCarrinho: ItemCarrinho) => itemNoCarrinho.id == id ));
     // Usamos as actions, o payload é o id. Como foi dito, o payload é o que será recebido pela função
     function resolverFavorito() {
         dispatch(mudarFavorito(id));
@@ -162,8 +163,8 @@ export default function Card({ titulo, descricao, preco, foto, favorito, id, car
                             :
                             <div className="quantidade">
                                 Quantidade
-                                <FaMinus className="icons" onClick={() => { if(quantidade|| 0 >= 1) dispatch(mudarQuantidade({id, quantidade: - 1})) }} />
-                                    <span>{String(quantidade|| 0).padStart(2,'0')}</span>
+                                <FaMinus className="icons" onClick={() => { if(quantidadeItem || 0 >= 1) dispatch(mudarQuantidade({id, quantidade: - 1})) }} />
+                                    <span>{String(quantidadeItem || 0).padStart(2,'0')}</span>
                                 <FaPlus className="icons" onClick={() => dispatch(mudarQuantidade({id, quantidade: + 1}))}/>
                             </div>
                         }

@@ -17,8 +17,8 @@ export const carregarItens = createAction('itens/carregar')
 export const buscarItens = createAsyncThunk(
   'itens/buscar',
   itensService.buscar
-)
-
+) // Permite criar um caso de uso para o Thunk dependendo do valor
+  
 // Slice é a maneira como inicia um reducer
 const itensSlice = createSlice({
     // Nome é como iremos chamar o reducer, nesse caso itens

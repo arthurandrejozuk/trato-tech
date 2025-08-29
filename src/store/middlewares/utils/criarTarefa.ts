@@ -1,5 +1,5 @@
-import { createStandaloneToast } from "@chakra-ui/toast";
 import type { ICriarTarefa } from "../../../Interfaces";
+import { createStandaloneToast } from "@chakra-ui/toast";
 
 const { toast } = createStandaloneToast();
 

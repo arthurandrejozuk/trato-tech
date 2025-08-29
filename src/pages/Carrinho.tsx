@@ -1,12 +1,12 @@
 // import styled from "styled-components"
 import Banner from "../components/Banner"
-import { useDispatch, useSelector } from "react-redux"
-import { resetarCarrinho} from "../store/reducers/carrinho";
+import { useSelector } from "react-redux"
 import Cards from "../components/Cards";
 import Card from "../components/Card";
 import styled from "styled-components";
-import type { Item, ItemCarrinho } from "../Interfaces";
+import { type Item, type ItemCarrinho } from "../Interfaces";
 import type { RootState } from "../store";
+import { useNavigate } from "react-router-dom";
 // import Card from "../components/Card";
 // const Section = styled.section`
     
@@ -51,39 +51,42 @@ const Section = styled.section`
 
 `
 // `
+interface carrinhoItem extends ItemCarrinho, Item{}
+
 
 export default function Carrinho() {
-    const dispatch = useDispatch();
 
+
+    const navigate = useNavigate()
+    // leva para fase final de pagamento
     function comprar(){
-        dispatch(resetarCarrinho())
+        navigate('/pagamento')
     }
 
-    const { carrinho, total } = useSelector((state: RootState) => {
-        let total = 0;
-        const regExp = new RegExp(state.busca, 'i');
-        // Fazemos um reduce nos objs de carrinho, que vai passar por cada obj e comparar com o id do obj no carrinho
-        const carrinhoReduce = state.carrinho.reduce((itens: (Item)[], itemNoCarrinho: ItemCarrinho) => {
-            const item = state.itens.find(item => item.id === itemNoCarrinho.id);
-            // Caso ele encontre 
-            if (item) {
-                // ele vai pegar o total (zero, no momento) e colocar o preço do item vezes a quantidade no carrinho
-                total += (item.preco * itemNoCarrinho.quantidade);    
-                // caso tenha uma busca no carrinho, ele retorna apenas ela
-                if (item?.titulo.match(regExp)) {
-                    itens.push({
-                       ...item,
-                       quantidade: itemNoCarrinho.quantidade,
-                   });
-                }
+const { carrinho, total } = useSelector((state: RootState): {
+    carrinho: carrinhoItem[],
+    total: number
+} => {
+    const regExp = new RegExp(state.busca ?? "", "i");
+
+    const carrinhoReduce: carrinhoItem[] = state.carrinho.itemCarrinho
+        .map((itemNoCarrinho) => {
+            const item = state.itens.find((i) => i.id === itemNoCarrinho.id);
+            if (item && item.titulo.match(regExp)) {
+                return {
+                    ...item,
+                    quantidade: itemNoCarrinho.quantidade, // sempre presente
+                };
             }
-            // ou todos os itens
-            return itens;
-        }, []);
-        return {
-            carrinho:carrinhoReduce, total
-        };
-    })
+            return null;
+        })
+        .filter((i): i is carrinhoItem => i !== null);
+
+    return {
+        carrinho: carrinhoReduce,
+        total: state.carrinho.total,
+    };
+});
 
     return (
         <Section>
@@ -93,7 +96,7 @@ export default function Carrinho() {
             <Cards>
                 {carrinho.map(item => (
                     <Card
-                        quantidade={item.quantidade}
+                        quantidadeItem={item.quantidade}
                         carrinho={true}
                         categoria=""
                         descricao={item.descricao}

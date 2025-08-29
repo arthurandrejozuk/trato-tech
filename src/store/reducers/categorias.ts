@@ -6,12 +6,14 @@ import categoriasService from "../../services/categoria";
 
 // Categorias fixas
 const estadoInicial: ICategoria[] = []
+
+
 // Criando uma action para categoria 
 export const carregarCategorias = createAction('categorias/carregar');
 
-export const carregarUmaCategoria = createAction<string>('categorias/carregarUma')
+export const carregarUmaCategoria = createAction<string>('categorias/carregarUma');
 
-export const buscarCategorias = createAsyncThunk(
+export const buscarCategorias: any = createAsyncThunk(
     "categorias/buscar",
     categoriasService.buscar
 )

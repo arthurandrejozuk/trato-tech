@@ -6,7 +6,8 @@ import { carregarUmaCategoria } from "../reducers/categorias";
 import type { Item } from "../../Interfaces";
 
 const itensListener = createListenerMiddleware();
-//
+
+
 itensListener.startListening({
     actionCreator: carregarUmaCategoria,
     effect: async (action, { dispatch, fork, unsubscribe, getState }) => {

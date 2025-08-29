@@ -1,5 +1,5 @@
 import { createListenerMiddleware } from "@reduxjs/toolkit";
-import { adicionarTodasAsCategorias, adicionarUmaCategoria, carregarCategorias, carregarUmaCategoria } from "../reducers/categorias";
+import { adicionarUmaCategoria, carregarUmaCategoria } from "../reducers/categorias";
 import categoriasService from "../../services/categoria";
 import criarTarefa from "./utils/criarTarefa";
 import type { ICategoria } from "../../Interfaces";
@@ -8,45 +8,24 @@ import type { ICategoria } from "../../Interfaces";
 // Listeners permitem que o middleware seja chamado após uma mudança de estado
 const categoriaListener = createListenerMiddleware();
  
-// Começa a escutar uma ação
-categoriaListener.startListening({
-    //criamos a action 
-    actionCreator: carregarCategorias,
-    //Criamos a ação da action
-    effect: async (action, { dispatch, fork, unsubscribe }) => {
-        // Criamos uma função para criar uma tarefa para API
-        const res = await criarTarefa({
-            fork,
-            dispatch,
-            action: adicionarTodasAsCategorias,
-            busca: categoriasService.buscar,
-            textoCarregando: 'Carregando categorias',
-            textoErro: 'Erro ao carregar categorias',
-            textoSucesso: 'Categorias carregadas com sucesso'
-        })
-        if(res.status === "ok") {
-            // Após a chamada, o listener de categoria deixa de ser chamado
-            unsubscribe();
-        }
-    }
-})
-
+// criando um listener de categoria, que escuta carregarUmaCategoria
 categoriaListener.startListening({
     actionCreator: carregarUmaCategoria,
+    // criando a ação 
     effect: async (action, { fork, dispatch, getState, unsubscribe }) => {
-        const nomeCategoria = action.payload;
-        const { categorias }: any = getState();
-        const categoriaCarregada = categorias.some((categoria: ICategoria) => categoria.id === nomeCategoria);
-        if(categoriaCarregada) return;
-        if(categorias.length === 5) return unsubscribe()
+        const id = action.payload; // recebe o id de categoria
+        const { categorias }: any = getState(); // Pega o estado de categorias
+        const categoriaCarregada = categorias.some((categoria: ICategoria) => categoria.id === id); // retorna true ou falso
+        if(categoriaCarregada) return; // caso encontre apenas retorna
+        if(categorias.length === 5) return unsubscribe() // no caso de não houver, apenas para desinscreve-se do listener
         await criarTarefa({
-            fork,
-            dispatch,
-            action: adicionarUmaCategoria,
-            busca: () => categoriasService.buscarUma(nomeCategoria),
-            textoCarregando: `Carregando categoria ${nomeCategoria}`,
-            textoErro: `Erro ao carregar categoria de ${nomeCategoria}`,
-            textoSucesso: `Categoria ${nomeCategoria} carregada com sucesso`
+            fork, //Inicia uma mini tarefa
+            dispatch, // para chamar uma action de redux
+            action: adicionarUmaCategoria, // a action de redux
+            busca: () => categoriasService.buscarUma(id), // busca da api dentro do fork
+            textoCarregando: `Carregando categoria ${id}`, 
+            textoErro: `Erro ao carregar categoria de ${id}`,
+            textoSucesso: `Categoria ${id} carregada com sucesso`
         })
     }
 })

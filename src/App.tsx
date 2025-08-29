@@ -4,6 +4,7 @@ import Default from "./layout/Default";
 import Categoria from "./pages/Categoria";
 import Carrinho from "./pages/Carrinho";
 import Anuncie from "./pages/Anuncie";
+import Pagamentos from "./pages/Pagamentos";
 
 function App() {
 
@@ -20,6 +21,8 @@ function App() {
                  {/* Aqui pegaremos o id da página que o quero anunciar foi clicado */}
                 <Route path="/anunciar/:id" element={<Anuncie/>}/>
                 <Route path="/anunciar" element={<Anuncie/>}/>
+                {/* Área de pagamento */}
+                <Route path="/pagamento" element={<Pagamentos/>}/>
               </Route>
             </Routes>
         </BrowserRouter>
